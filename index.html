@@ -7,85 +7,71 @@
     <style>
         :root {
             --primary: #2d6a4f;
-            --bg: #f4f7f6;
-            --card: #ffffff;
-            --text: #1b4332;
+            --bg: #f8fafc;
+            --text: #1e293b;
         }
-        body { background: var(--bg); font-family: 'Inter', system-ui, sans-serif; color: var(--text); margin: 0; padding: 20px; display: flex; justify-content: center; }
-        .container { max-width: 500px; width: 100%; }
-        .hero { text-align: center; margin-bottom: 2rem; }
-        .hero img { width: 120px; border-radius: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        .card { background: var(--card); padding: 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .nav-item { background: #f8f9f9; padding: 15px; border-radius: 18px; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; transition: transform 0.2s; cursor: pointer; }
-        .nav-item:hover { transform: translateY(-3px); background: #eef7f2; }
-        .section-title { font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; }
-        .carousel { aspect-ratio: 16/9; border-radius: 20px; background: #ddd; margin-bottom: 20px; overflow: hidden; position: relative; }
-        .carousel img { width: 100%; height: 100%; object-fit: cover; position: absolute; opacity: 0; transition: 0.5s; }
-        .carousel img.active { opacity: 1; }
-        .camera-wrap { background: #000; border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
-        .camera-title { font-size: 0.9rem; margin-bottom: 5px; color: var(--primary); font-weight: 600; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 40px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
 
-        /* МОДАЛЬНОЕ МЕНЮ */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; padding: 20px; overflow-y: auto; }
-        .modal.open { display: block; }
-        .modal-content { background: white; max-width: 1000px; margin: 20px auto; border-radius: 20px; overflow: hidden; }
+        /* Hero Section */
+        .hero { background: white; border-radius: 0 0 40px 40px; padding: 40px 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .hero img.logo { width: 120px; margin-bottom: 20px; }
+        h1 { margin: 0; font-size: 2rem; color: var(--primary); }
+
+        /* Navigation Grid */
+        .nav-section { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .nav-btn { background: #fff; padding: 20px; border-radius: 20px; border: 1px solid #e2e8f0; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.03); transition: 0.3s; }
+        .nav-btn:hover { background: var(--primary); color: white; }
+
+        /* Camera Sections */
+        .section-header { margin: 40px 0 20px; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .camera-card { background: white; border-radius: 24px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        .camera-card h3 { margin: 15px 0; font-size: 1.1rem; }
+        .iframe-wrap { border-radius: 16px; overflow: hidden; background: #000; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; padding: 20px; }
+        .modal-content { background: white; max-width: 900px; margin: 50px auto; border-radius: 20px; overflow: hidden; height: 80vh; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="hero">
-            <img src="Logo.png" alt="Logo">
-            <h1>ХАН‑ТЕҢИРИ</h1>
-        </div>
 
-        <div class="card">
-            <div class="nav-grid">
-                <a href="https://www.instagram.com/khanteniri.resort/" class="nav-item">Instagram</a>
-                <a href="https://wa.me/996555766676" class="nav-item">WhatsApp</a>
-                <a href="https://www.youtube.com/@khanteniri.resort" class="nav-item">YouTube</a>
-                <div class="nav-item" onclick="openModal()">Меню</div>
-            </div>
-        </div>
+<div class="hero">
+    <img src="Logo.png" class="logo" alt="Logo">
+    <h1>ХАН‑ТЕҢИРИ</h1>
+    <div class="nav-section">
+        <a href="https://www.instagram.com/khanteniri.resort/" class="nav-btn">Instagram</a>
+        <a href="https://wa.me/996555766676" class="nav-btn">WhatsApp</a>
+        <a href="https://www.youtube.com/@khanteniri.resort" class="nav-btn">YouTube</a>
+        <div class="nav-btn" style="cursor:pointer" onclick="document.getElementById('modal').style.display='block'">Меню</div>
+    </div>
+</div>
 
-        <h2 class="section-title">Фото территории</h2>
-        <div class="carousel" id="carousel1">
-            <img src="photo1.jpg" class="active">
-            <img src="photo2.jpg">
-            <img src="photo3.jpg">
-        </div>
+<div class="container">
+    <h2 class="section-header">Онлайн-камеры</h2>
 
-        <h2 class="section-title">Онлайн-камеры</h2>
-        <div class="camera-title">Панорама 1</div>
-        <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=37e288478a02d83807464e0da90c41af9382f0c8445bfc546a546e05fbcd3c3d" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
-
-        <div class="camera-title">Панорама 2</div>
-        <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=cf88b4bc789639da5a5845f729e7009438361a2f7650993704a67fc9059aab30" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
-
-        <div class="camera-title">Канатная дорога</div>
-        <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=7a0a197b418468af4704eaa3cd384f78adf927601d45f337d5f892e08235fb89" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
+    <div class="camera-card">
+        <h3>Панорама 1</h3>
+        <div class="iframe-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=37e288478a02d83807464e0da90c41af9382f0c8445bfc546a546e05fbcd3c3d" width="100%" height="400" frameborder="0" allowfullscreen></iframe></div>
     </div>
 
-    <!-- МОДАЛКА МЕНЮ -->
-    <div class="modal" id="menuModal">
-        <div class="modal-content">
-            <button onclick="closeModal()" style="float:right; margin:10px;">Закрыть ✕</button>
-            <iframe src="menu.html" style="width:100%; height:80vh; border:none;"></iframe>
-        </div>
+    <div class="camera-card">
+        <h3>Панорама 2</h3>
+        <div class="iframe-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=cf88b4bc789639da5a5845f729e7009438361a2f7650993704a67fc9059aab30" width="100%" height="400" frameborder="0" allowfullscreen></iframe></div>
     </div>
 
-    <script>
-        document.querySelectorAll('.carousel').forEach(c => {
-            let imgs = c.querySelectorAll('img');
-            let i = 0;
-            setInterval(() => {
-                imgs[i].classList.remove('active');
-                i = (i + 1) % imgs.length;
-                imgs[i].classList.add('active');
-            }, 3000);
-        });
-        function openModal() { document.getElementById('menuModal').classList.add('open'); }
-        function closeModal() { document.getElementById('menuModal').classList.remove('open'); }
-    </script>
+    <div class="camera-card">
+        <h3>Канатная дорога</h3>
+        <div class="iframe-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=7a0a197b418468af4704eaa3cd384f78adf927601d45f337d5f892e08235fb89" width="100%" height="400" frameborder="0" allowfullscreen></iframe></div>
+    </div>
+</div>
+
+<div class="modal" id="modal" onclick="this.style.display='none'">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button onclick="document.getElementById('modal').style.display='none'" style="float:right; margin:10px;">Закрыть</button>
+        <iframe src="menu.html" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+</div>
+
 </body>
 </html>
