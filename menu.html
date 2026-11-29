@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню — ЦО Хан-Теңири</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+        :root { --bg-main: #f8fafc; --card-bg: #ffffff; --primary: #0284c7; --primary-light: #e0f2fe; --accent-green: #10b981; --accent-green-bg: #ecfdf5; --text-main: #0f172a; --text-muted: #64748b; --border-color: #e2e8f0; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: 50px; }
+        .top-bar { background: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .lang-switch { display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 20px; }
+        .lang-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 16px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+        .lang-btn.active { background: var(--card-bg); color: var(--primary); box-shadow: var(--shadow-sm); }
+        header { text-align: center; padding: 30px 20px 20px; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); border-bottom: 1px solid #bae6fd; }
+        .logo-icon { width: 70px; height: 70px; margin-bottom: 10px; background: var(--accent-green-bg); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--accent-green); font-size: 2rem; border: 2px solid #a7f3d0; }
+        header h1 { color: #0369a1; font-size: 2rem; font-weight: 700; }
+        .controls { max-width: 900px; margin: 20px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 15px; }
+        .search-box input { width: 100%; padding: 14px 20px; border-radius: 16px; border: 1px solid var(--border-color); }
+        .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+        .cat-btn { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color); padding: 10px 18px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+        .cat-btn.active { background: var(--primary); color: #ffffff; }
+        .menu-grid { max-width: 950px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+        .card { background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .card-img { width: 100%; height: 180px; object-fit: cover; }
+        .card-body { padding: 18px; }
+        .card-title { font-size: 1.1rem; font-weight: 700; }
+        .price-badge { background: var(--accent-green-bg); color: var(--accent-green); padding: 6px 12px; border-radius: 12px; font-weight: 700; }
+
+    </style>
+</head>
+<body>
+    
+    <div class="top-bar"><span>ЦО ХАН-ТЕҢИРИ</span></div>
+    <header>
+        <div class="logo-icon">🏔️</div>
+        <h1>ХАН-ТЕҢИРИ</h1>
+    </header>
+    <div class="controls">
+        <div class="search-box"><input type="text" id="searchInput" placeholder="Поиск блюд..." oninput="filterMenu()"></div>
+        <div class="categories" id="catContainer"></div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <script>
+        
+    let currentLang = 'ru'; let currentCat = 'all';
+    const menuItems = [{cat: 'breakfast', img: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=600', price: 420, ru: {name: 'Овсяная каша', desc: 'Овсяная каша на молоке'}}];
+    function renderMenu() {
+        const grid = document.getElementById('menuGrid');
+        grid.innerHTML = menuItems.map(item => `
+            <div class="card">
+                <img src="${item.img}" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">${item.ru.name}</div>
+                    <div class="price-badge">${item.price} сом</div>
+                </div>
+            </div>
+        `).join('');
+    }
+    renderMenu();
+
+    </script>
+</body>
+</html>
