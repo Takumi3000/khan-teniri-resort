@@ -1,77 +1,89 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Хан‑Теңири — Центр отдыха</title>
-    <style>
-        :root {
-            --primary: #2d6a4f;
-            --bg: #f8fafc;
-            --text: #1e293b;
-        }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 40px; }
-        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-
-        /* Hero Section */
-        .hero { background: white; border-radius: 0 0 40px 40px; padding: 40px 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-        .hero img.logo { width: 120px; margin-bottom: 20px; }
-        h1 { margin: 0; font-size: 2rem; color: var(--primary); }
-
-        /* Navigation Grid */
-        .nav-section { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
-        .nav-btn { background: #fff; padding: 20px; border-radius: 20px; border: 1px solid #e2e8f0; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.03); transition: 0.3s; }
-        .nav-btn:hover { background: var(--primary); color: white; }
-
-        /* Camera Sections */
-        .section-header { margin: 40px 0 20px; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
-        .camera-card { background: white; border-radius: 24px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 30px; }
-        .camera-card h3 { margin: 15px 0; font-size: 1.1rem; }
-        .iframe-wrap { border-radius: 16px; overflow: hidden; background: #000; }
-
-        /* Modal */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; padding: 20px; }
-        .modal-content { background: white; max-width: 900px; margin: 50px auto; border-radius: 20px; overflow: hidden; height: 80vh; }
-    </style>
-</head>
-<body>
-
-<div class="hero">
-    <img src="Logo.png" class="logo" alt="Logo">
-    <h1>ХАН‑ТЕҢИРИ</h1>
-    <div class="nav-section">
-        <a href="https://www.instagram.com/khanteniri.resort/" class="nav-btn">Instagram</a>
-        <a href="https://wa.me/996555766676" class="nav-btn">WhatsApp</a>
-        <a href="https://www.youtube.com/@khanteniri.resort" class="nav-btn">YouTube</a>
-        <div class="nav-btn" style="cursor:pointer" onclick="document.getElementById('modal').style.display='block'">Меню</div>
     </div>
+  </section>
 </div>
 
-<div class="container">
-    <h2 class="section-header">Онлайн-камеры</h2>
+<!-- ══ JAVASCRIPT ════════════════════════════════════ -->
+<script>
+  /* ── Hero slider ──────────────────────────────────── */
+  (function () {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dotsWrap = document.getElementById('heroDots');
+    let current = 0;
+    let timer;
 
-    <div class="camera-card">
-        <h3>Панорама 1</h3>
-        <div class="iframe-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=37e288478a02d83807464e0da90c41af9382f0c8445bfc546a546e05fbcd3c3d" width="100%" height="400" frameborder="0" allowfullscreen></iframe></div>
-    </div>
+    slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', 'Слайд ' + (i + 1));
+      btn.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(btn);
+    });
 
-    <div class="camera-card">
-        <h3>Панорама 2</h3>
-        <div class="iframe-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=cf88b4bc789639da5a5845f729e7009438361a2f7650993704a67fc9059aab30" width="100%" height="400" frameborder="0" allowfullscreen></iframe></div>
-    </div>
+    function goTo(idx) {
+      slides[current].classList.remove('active');
+      dotsWrap.children[current].classList.remove('active');
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dotsWrap.children[current].classList.add('active');
+    }
 
-    <div class="camera-card">
-        <h3>Канатная дорога</h3>
-        <div class="iframe-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=7a0a197b418468af4704eaa3cd384f78adf927601d45f337d5f892e08235fb89" width="100%" height="400" frameborder="0" allowfullscreen></iframe></div>
-    </div>
-</div>
+    function next() { goTo(current + 1); }
+    function startTimer() { timer = setInterval(next, 4000); }
+    function stopTimer()  { clearInterval(timer); }
 
-<div class="modal" id="modal" onclick="this.style.display='none'">
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <button onclick="document.getElementById('modal').style.display='none'" style="float:right; margin:10px;">Закрыть</button>
-        <iframe src="menu.html" width="100%" height="100%" frameborder="0"></iframe>
-    </div>
-</div>
+    document.getElementById('hero').addEventListener('mouseenter', stopTimer);
+    document.getElementById('hero').addEventListener('mouseleave', startTimer);
+    startTimer();
+  })();
+
+  /* ── Barnhouse carousel ───────────────────────────── */
+  (function () {
+    const track    = document.getElementById('barnTrack');
+    const slides   = track ? track.querySelectorAll('.barn-slide') : [];
+    const dotsWrap = document.getElementById('barnDots');
+    const btnPrev  = document.getElementById('barnPrev');
+    const btnNext  = document.getElementById('barnNext');
+    if (!track || slides.length === 0) return;
+
+    let current = 0;
+    let timer;
+
+    slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'barn-dot' + (i === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', 'Слайд ' + (i + 1));
+      btn.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(btn);
+    });
+
+    function goTo(idx) {
+      current = (idx + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      dotsWrap.querySelectorAll('.barn-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === current));
+    }
+
+    function startTimer() { timer = setInterval(() => goTo(current + 1), 4500); }
+    function stopTimer()  { clearInterval(timer); }
+    function resetTimer() { stopTimer(); startTimer(); }
+
+    btnPrev.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+    btnNext.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+
+    const carousel = document.getElementById('barnCarousel');
+    carousel.addEventListener('mouseenter', stopTimer);
+    carousel.addEventListener('mouseleave', startTimer);
+
+    let startX = 0;
+    carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend',   e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { goTo(current + (diff > 0 ? 1 : -1)); resetTimer(); }
+    });
+
+    startTimer();
+  })();
+</script>
 
 </body>
 </html>
