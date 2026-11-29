@@ -11,40 +11,20 @@
             --card: #ffffff;
             --text: #1b4332;
         }
-        body {
-            background: var(--bg);
-            font-family: 'Inter', -apple-system, sans-serif;
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
+        body { background: var(--bg); font-family: 'Inter', system-ui, sans-serif; color: var(--text); margin: 0; padding: 20px; display: flex; justify-content: center; }
         .container { max-width: 500px; width: 100%; }
         .hero { text-align: center; margin-bottom: 2rem; }
         .hero img { width: 120px; border-radius: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        .card { 
-            background: var(--card); 
-            padding: 20px; 
-            border-radius: 25px; 
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-        }
+        .card { background: var(--card); padding: 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 20px; }
         .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .nav-item { 
-            background: #f8f9f9; 
-            padding: 15px; 
-            border-radius: 18px; 
-            text-align: center; 
-            text-decoration: none; 
-            color: var(--text);
-            font-weight: 600;
-            transition: transform 0.2s;
-        }
+        .nav-item { background: #f8f9f9; padding: 15px; border-radius: 18px; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; transition: transform 0.2s; }
         .nav-item:hover { transform: translateY(-3px); background: #eef7f2; }
-        .section-title { font-size: 1.1rem; margin-bottom: 10px; opacity: 0.8; }
-        .carousel { aspect-ratio: 16/9; border-radius: 20px; background: #ddd; margin-bottom: 15px; overflow: hidden; }
+        .section-title { font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; }
+        .carousel { aspect-ratio: 16/9; border-radius: 20px; background: #ddd; margin-bottom: 20px; overflow: hidden; position: relative; }
+        .carousel img { width: 100%; height: 100%; object-fit: cover; position: absolute; opacity: 0; transition: 0.5s; }
+        .carousel img.active { opacity: 1; }
         .camera-wrap { background: #000; border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+        .camera-title { font-size: 0.9rem; margin-bottom: 5px; color: var(--primary); font-weight: 600; }
     </style>
 </head>
 <body>
@@ -53,23 +33,40 @@
             <img src="Logo.png" alt="Logo">
             <h1>ХАН‑ТЕҢИРИ</h1>
         </div>
-        
+
         <div class="card">
             <div class="nav-grid">
-                <a href="#" class="nav-item">Instagram</a>
-                <a href="#" class="nav-item">WhatsApp</a>
-                <a href="#" class="nav-item">YouTube</a>
-                <a href="#" class="nav-item">Меню</a>
+                <a href="https://www.instagram.com/khanteniri.resort/" class="nav-item">Instagram</a>
+                <a href="https://wa.me/996555766676" class="nav-item">WhatsApp</a>
+                <a href="https://www.youtube.com/@khanteniri.resort" class="nav-item">YouTube</a>
+                <a href="#" class="nav-item" onclick="alert('Меню')">Меню</a>
             </div>
         </div>
 
-        <h2 class="section-title">Галерея</h2>
-        <div class="carousel"></div>
-        
-        <h2 class="section-title">Онлайн-камеры</h2>
-        <div class="camera-wrap">
-            <iframe src="..." width="100%" height="200" frameborder="0"></iframe>
+        <h2 class="section-title">Фото территории</h2>
+        <div class="carousel" id="carousel1">
+            <img src="photo1.jpg" class="active">
+            <img src="photo2.jpg">
+            <img src="photo3.jpg">
         </div>
+
+        <h2 class="section-title">Онлайн-камеры</h2>
+        <div class="camera-title">Панорама 1</div>
+        <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=37e288478a02d83807464e0da90c41af9382f0c8445bfc546a546e05fbcd3c3d" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
+
+        <div class="camera-title">Панорама 2</div>
+        <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=cf88b4bc789639da5a5845f729e7009438361a2f7650993704a67fc9059aab30" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
     </div>
+    <script>
+        document.querySelectorAll('.carousel').forEach(c => {
+            let imgs = c.querySelectorAll('img');
+            let i = 0;
+            setInterval(() => {
+                imgs[i].classList.remove('active');
+                i = (i + 1) % imgs.length;
+                imgs[i].classList.add('active');
+            }, 3000);
+        });
+    </script>
 </body>
 </html>
