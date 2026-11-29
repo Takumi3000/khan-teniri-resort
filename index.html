@@ -5,47 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Хан‑Теңири — Центр отдыха</title>
     <style>
-        /* Переменные для удобства управления дизайном */
         :root {
-            --primary: #2d6a4f; /* Глубокий зеленый, цвет хвои */
+            --primary: #2d6a4f;
+            --primary-dark: #1b4332;
             --accent: #5e9ea7;
             --bg-overlay: rgba(255, 255, 255, 0.95);
             --text-main: #1b4332;
             --text-muted: #52796f;
         }
 
-        *{box-sizing:border-box;margin:0;padding:0;font-family: 'Segoe UI', Roboto, sans-serif;}
-
-        body{
-            background:#dfe7e6 url("bg.jpeg") center/cover no-repeat fixed;
-            padding:20px 10px;
-            min-height:100vh;
-            display:flex;
-            justify-content:center;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
         }
 
-        .container{
-            width:100%;
-            max-width:500px;
-            background:var(--bg-overlay);
-            backdrop-filter:blur(10px);
-            border-radius:30px;
-            padding:30px 25px;
-            box-shadow:0 20px 50px rgba(0,0,0,0.15);
+        body {
+            background: #dfe7e6 url("bg.jpeg") center/cover no-repeat fixed;
+            padding: 20px 12px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
         }
 
-        /* Заголовки */
-        .title{
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-overlay);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            display: block;
+            margin-bottom: 15px;
+            border-radius: 12px;
+        }
+
+        .title {
             font-size: 2rem;
             color: var(--primary);
-            margin-bottom:5px;
+            margin-bottom: 5px;
             letter-spacing: -0.5px;
         }
 
-        .subtitle{
-            color:var(--text-muted);
-            font-weight: 500;
-            margin-bottom:20px;
+        .subtitle {
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 20px;
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 1px;
@@ -55,45 +67,228 @@
             font-size: 15px;
             line-height: 1.6;
             margin-bottom: 25px;
-            color: #444;
+            color: #3a4a42;
             border-left: 3px solid var(--primary);
             padding-left: 15px;
         }
 
-        /* Кнопки - делаем их более "кликбельными" */
-        .actions{ display:grid; gap:12px; }
-        .btn{
-            display:flex; align-items:center; padding:15px;
-            border-radius:18px; text-decoration:none; color:white;
-            font-weight:600; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        /* Кнопки */
+        .actions {
+            display: grid;
+            gap: 12px;
         }
-        .btn:hover{ transform:translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .instagram{ background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcaf45); }
-        .whatsapp{ background:#25D366; }
-        .youtube{ background:#FF0000; }
-        .menu-btn{ background:var(--primary); }
 
-        /* Карусель с индикаторами */
-        .carousel-wrapper { position: relative; margin-bottom: 30px; }
-        .carousel{ border-radius:20px; overflow:hidden; aspect-ratio: 4/3; }
-        .carousel img{ width:100%; height:100%; object-fit:cover; display:none; }
-        .carousel img.active{ display:block; }
-        
-        .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
-        .dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
-        .dot.active { background: var(--primary); }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 18px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+        }
 
-        /* Камеры */
-        .camera{ border-radius:16px; overflow:hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-top: 10px; }
-        
-        /* Добавил отступы для всего */
-        .section-title { margin: 30px 0 15px; color: var(--primary); font-size: 1.25rem; }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcaf45);
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .menu-btn {
+            background: var(--primary);
+        }
+
+        /* Карусель */
+        .section-title {
+            margin: 30px 0 15px;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .carousel {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #d8e2dc;
+        }
+
+        .carousel img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+        }
+
+        .carousel img.active {
+            opacity: 1;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--primary-dark);
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+
+        .carousel-nav.prev { left: 10px; }
+        .carousel-nav.next { right: 10px; }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border: none;
+            border-radius: 50%;
+            background: #c4d1cb;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Модальное окно меню */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 28, 22, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 460px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e6ece9;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #f0f4f2;
+            color: var(--text-main);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .menu-category {
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e2e8e5;
+            font-size: 0.95rem;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <img src="Logo.png" class="logo" alt="Khanteniri Resort" width="80" style="margin-bottom: 15px;">
+    <img src="Logo.png" class="logo" alt="Хан-Теңири" width="80">
     <h1 class="title">ХАН‑ТЕҢИРИ</h1>
     <p class="subtitle">Центр отдыха в горах</p>
 
@@ -103,38 +298,133 @@
 
     <!-- Кнопки -->
     <div class="actions">
-        <a class="btn instagram" href="#">Instagram</a>
-        <a class="btn whatsapp" href="#">WhatsApp</a>
-        <button class="btn menu-btn" onclick="openMenu()">Меню ресторана</button>
+        <!-- Замените # на ссылку на ваш профиль -->
+        <a class="btn instagram" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 0C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.1 2.7.7 3.4.4 4.2.1 5 0 5.9 0 7.2 0 8.5 0 8.9 0 12.2s0 3.7.1 5c.1 1.3.2 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.3-.1 2.2-.2 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.3-.2-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C21.5 1.1 20.8.7 20 .4c-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+            Instagram
+        </a>
+
+        <!-- Замените 996XXXXXXXXX на ваш номер без + -->
+        <a class="btn whatsapp" href="https://wa.me/996XXXXXXXXX" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            Написать в WhatsApp
+        </a>
+
+        <button type="button" class="btn menu-btn" onclick="openMenu()">
+            <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+            Меню ресторана
+        </button>
     </div>
 
     <h2 class="section-title">Наши домики</h2>
     <div class="carousel-wrapper">
         <div class="carousel" id="carousel1">
-            <img src="photo1.jpg" class="active" alt="Вид">
-            <img src="photo2.jpg" alt="Вид">
+            <img src="photo1.jpg" class="active" alt="Барнхаус снаружи">
+            <img src="photo2.jpg" alt="Интерьер и вид на горы">
+            <button type="button" class="carousel-nav prev" aria-label="Предыдущее фото">&#8249;</button>
+            <button type="button" class="carousel-nav next" aria-label="Следующее фото">&#8250;</button>
         </div>
         <div class="dots" id="dots1">
-            <div class="dot active"></div>
-            <div class="dot"></div>
+            <button type="button" class="dot active" aria-label="Фото 1"></button>
+            <button type="button" class="dot" aria-label="Фото 2"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с меню -->
+<div class="modal-backdrop" id="menuModal" onclick="handleBackdropClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="modal-header">
+            <h3 id="menuTitle">Меню ресторана</h3>
+            <button type="button" class="close-btn" onclick="closeMenu()" aria-label="Закрыть">&times;</button>
+        </div>
+
+        <h4 class="menu-category">Горячие блюда</h4>
+        <div class="menu-item">
+            <span>Форель на углях с овощами</span>
+            <span class="menu-price">950 сом</span>
+        </div>
+        <div class="menu-item">
+            <span>Шашлык из баранины (порция)</span>
+            <span class="menu-price">650 сом</span>
+        </div>
+
+        <h4 class="menu-category">Напитки</h4>
+        <div class="menu-item">
+            <span>Чай на горных травах (чайник)</span>
+            <span class="menu-price">300 сом</span>
+        </div>
+        <div class="menu-item">
+            <span>Облепиховый морс (1 л)</span>
+            <span class="menu-price">350 сом</span>
         </div>
     </div>
 </div>
 
 <script>
-// Улучшенная логика карусели с индикаторами
-document.querySelectorAll('.carousel').forEach((carousel, idx) => {
-    let slides = carousel.querySelectorAll('img');
-    let dots = document.querySelectorAll('.dots')[idx].querySelectorAll('.dot');
+// Карусель с автопрокруткой и ручным управлением
+document.querySelectorAll('.carousel-wrapper').forEach((wrapper) => {
+    const slides = wrapper.querySelectorAll('.carousel img');
+    const dots = wrapper.querySelectorAll('.dot');
+    const prevBtn = wrapper.querySelector('.prev');
+    const nextBtn = wrapper.querySelector('.next');
     let index = 0;
+    let timer;
 
-    setInterval(() => {
+    function showSlide(newIndex) {
         slides[index].classList.remove('active');
         dots[index].classList.remove('active');
-        index = (index + 1) % slides.length;
+        index = (newIndex + slides.length) % slides.length;
         slides[index].classList.add('active');
         dots[index].classList.add('active');
-    }, 4000);
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => showSlide(index + 1), 4000);
+    }
+
+    prevBtn.addEventListener('click', () => {
+        showSlide(index - 1);
+        resetTimer();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        showSlide(index + 1);
+        resetTimer();
+    });
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            showSlide(i);
+            resetTimer();
+        });
+    });
+
+    resetTimer();
+});
+
+// Управление модальным окном меню
+const menuModal = document.getElementById('menuModal');
+
+function openMenu() {
+    menuModal.classList.add('open');
+}
+
+function closeMenu() {
+    menuModal.classList.remove('open');
+}
+
+function handleBackdropClick(event) {
+    if (event.target === menuModal) {
+        closeMenu();
+    }
+}
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuModal.classList.contains('open')) {
+        closeMenu();
+    }
 });
 </script>
 </body>
