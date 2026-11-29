@@ -17,7 +17,7 @@
         .hero img { width: 120px; border-radius: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
         .card { background: var(--card); padding: 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 20px; }
         .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .nav-item { background: #f8f9f9; padding: 15px; border-radius: 18px; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; transition: transform 0.2s; }
+        .nav-item { background: #f8f9f9; padding: 15px; border-radius: 18px; text-align: center; text-decoration: none; color: var(--text); font-weight: 600; transition: transform 0.2s; cursor: pointer; }
         .nav-item:hover { transform: translateY(-3px); background: #eef7f2; }
         .section-title { font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; }
         .carousel { aspect-ratio: 16/9; border-radius: 20px; background: #ddd; margin-bottom: 20px; overflow: hidden; position: relative; }
@@ -25,6 +25,11 @@
         .carousel img.active { opacity: 1; }
         .camera-wrap { background: #000; border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
         .camera-title { font-size: 0.9rem; margin-bottom: 5px; color: var(--primary); font-weight: 600; }
+
+        /* МОДАЛЬНОЕ МЕНЮ */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; padding: 20px; overflow-y: auto; }
+        .modal.open { display: block; }
+        .modal-content { background: white; max-width: 1000px; margin: 20px auto; border-radius: 20px; overflow: hidden; }
     </style>
 </head>
 <body>
@@ -39,7 +44,7 @@
                 <a href="https://www.instagram.com/khanteniri.resort/" class="nav-item">Instagram</a>
                 <a href="https://wa.me/996555766676" class="nav-item">WhatsApp</a>
                 <a href="https://www.youtube.com/@khanteniri.resort" class="nav-item">YouTube</a>
-                <a href="#" class="nav-item" onclick="alert('Меню')">Меню</a>
+                <div class="nav-item" onclick="openModal()">Меню</div>
             </div>
         </div>
 
@@ -56,7 +61,19 @@
 
         <div class="camera-title">Панорама 2</div>
         <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=cf88b4bc789639da5a5845f729e7009438361a2f7650993704a67fc9059aab30" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
+
+        <div class="camera-title">Канатная дорога</div>
+        <div class="camera-wrap"><iframe src="https://sm.bb.kg/camera_embed.php?token=7a0a197b418468af4704eaa3cd384f78adf927601d45f337d5f892e08235fb89" width="100%" height="250" frameborder="0" allowfullscreen></iframe></div>
     </div>
+
+    <!-- МОДАЛКА МЕНЮ -->
+    <div class="modal" id="menuModal">
+        <div class="modal-content">
+            <button onclick="closeModal()" style="float:right; margin:10px;">Закрыть ✕</button>
+            <iframe src="menu.html" style="width:100%; height:80vh; border:none;"></iframe>
+        </div>
+    </div>
+
     <script>
         document.querySelectorAll('.carousel').forEach(c => {
             let imgs = c.querySelectorAll('img');
@@ -67,6 +84,8 @@
                 imgs[i].classList.add('active');
             }, 3000);
         });
+        function openModal() { document.getElementById('menuModal').classList.add('open'); }
+        function closeModal() { document.getElementById('menuModal').classList.remove('open'); }
     </script>
 </body>
 </html>
